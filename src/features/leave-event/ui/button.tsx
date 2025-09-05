@@ -14,7 +14,7 @@ export const LeaveEventButton = ({ eventId, onSuccess }: LeaveEventButton) => {
 
 	return (
 		<button
-			className='h-10 px-6 font-semibold rounded-md bg-red-600 text-white'
+			className='h-10 px-6 font-semibold rounded-md bg-red-500 text-white hover:bg-red-600 transition-colors duration-200'
 			onClick={handleClick}>
 			Покинуть
 		</button>
