@@ -1,7 +1,12 @@
-import { CreateEventSchema, JoinEventSchema } from '@/shared/api'
+import {
+	CreateEventSchema,
+	JoinEventSchema,
+	UpdateEventSchema,
+} from '@/shared/api'
 import { prisma } from '../db'
 import { isAuth, procedure, router } from '../trpc'
 import { z } from 'zod'
+import { TRPCError } from '@trpc/server'
 
 export const eventRouter = router({
 	findMany: procedure.query(async ({ ctx: { user } }) => {
@@ -17,16 +22,14 @@ export const eventRouter = router({
 		}))
 	}),
 	findUnique: procedure
-		.input(
-			z.object({
-				id: z.number(),
-			})
-		)
+		.input(z.object({ id: z.number() }))
 		.use(isAuth)
 		.query(({ input }) => {
 			return prisma.event.findUnique({
 				where: input,
 				select: {
+					id: true,
+					authorId: true,
 					title: true,
 					description: true,
 					date: true,
@@ -72,6 +75,32 @@ export const eventRouter = router({
 				where: {
 					eventId: input.id,
 					userId: user.id,
+				},
+			})
+		}),
+	update: procedure
+		.input(UpdateEventSchema)
+		.use(isAuth)
+		.mutation(async ({ input, ctx: { user } }) => {
+			const event = await prisma.event.findUnique({
+				where: { id: input.id },
+				select: { authorId: true },
+			})
+
+			if (!event || event.authorId !== user.id) {
+				throw new TRPCError({
+					code: 'FORBIDDEN',
+					message: 'Редактировать можно только свои события',
+				})
+			}
+
+			return prisma.event.update({
+				where: { id: input.id },
+				data: {
+					title: input.title,
+					description: input.description,
+					date: input.date,
+					id: input.id,
 				},
 			})
 		}),

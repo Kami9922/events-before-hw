@@ -3,7 +3,7 @@ import { trpc } from '@/shared/api'
 import { SessionProvider, getSession } from 'next-auth/react'
 
 import '@/app/global.css'
-import { Header } from '@/app/ui/header'
+import { Header } from '@/app/ui/Header'
 
 function App({ Component, pageProps }: AppProps) {
 	return (
