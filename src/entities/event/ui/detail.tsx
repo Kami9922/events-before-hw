@@ -16,18 +16,19 @@ export const EventDetail = ({
 	const isAuthor = session?.user?.id === authorId
 	return (
 		<div>
-			{isAuthor && (
-				<Link
-					href={`/events/${id}/edit`}
-					className='inline-block bg-yellow-500 text-white font-semibold px-4 py-2 rounded hover:bg-yellow-600 transition'>
-					Редактировать
-				</Link>
-			)}
-			<div className='px-4 sm:px-0'>
+			<div className='flex items-center justify-between px-4 sm:px-0'>
 				<h3 className='text-base font-semibold leading-7 text-gray-900'>
 					Информация о событии
 				</h3>
+				{isAuthor && (
+					<Link
+						href={`/events/${id}/edit`}
+						className='inline-block bg-blue-500 text-white font-semibold px-4 py-2 rounded hover:bg-blue-600 transition ml-auto'>
+						Редактировать
+					</Link>
+				)}
 			</div>
+
 			<div className='mt-6 border-t border-gray-100'>
 				<dl className='divide-y divide-gray-100'>
 					<div className='px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0'>
